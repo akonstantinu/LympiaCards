@@ -985,6 +985,34 @@
 #whoScreen:has(#whoReveal:not([hidden])) .whoWrap{display:none}
 #whoConfirm{width:min(90vw,340px);background:#241c18;color:white;text-align:center;border:1px solid #ffe6bc;border-radius:18px;padding:24px}
 #whoConfirm::backdrop{background:#000c}
+    /* Keep the home page inside the visible phone viewport as browser bars move. */
+    @media (orientation: portrait) and (max-width: 600px) {
+      body:has(#homeScreen.active), .app:has(#homeScreen.active),
+      body:has(#whoScreen.active), .app:has(#whoScreen.active) {
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .app:has(#homeScreen.active), .landing-image-wrap { max-width: none; }
+      #homeScreen, .landing-image-wrap {
+        min-height: 0;
+        height: 100vh;
+        height: 100dvh;
+      }
+      .landing-image { height: 100%; min-height: 0; object-fit: cover; }
+      .landing-game-grid { row-gap: min(16px,2dvh); }
+      .btn-game { min-height: clamp(42px,8.5dvh,56px); }
+      .landing-bottom-title { font-size: min(1.75rem,4.35dvh); }
+      .landing-fun-row {
+        top: 86%;
+        width: min(84%,47dvh);
+        gap: 3%;
+      }
+      .landing-credit { bottom: 0.6%; }
+      #whoBtn { font-size: min(4vw,2.2dvh,17px); transform: none; }
+    }
+    @media (orientation: portrait) and (max-width: 600px) and (min-aspect-ratio: 9/16) {
+      .landing-image { object-fit: fill; }
+    }
 </style>
 </head>
 <body>
