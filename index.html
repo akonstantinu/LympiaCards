@@ -955,7 +955,37 @@
         font-size: 1rem;
       }
     }
-  </style>
+  .landing-fun-row{width:84%;gap:3%;display:grid;grid-template-columns:repeat(4,1fr)}
+.landing-fun-btn{width:100%;min-width:0}
+#whoBtn{background:#fff8eb;color:#171412;line-height:1;font:bold clamp(12px,4vw,17px)/1 Arial;transform:rotate(-4deg);border-radius:6px}
+#whoBtn strong{display:block;color:#bc1425;font:900 1.8em/.95 Georgia}
+#whoScreen{background:linear-gradient(#17100dbd,#130d0bf5),url('home-landing.png') center bottom/cover;color:#fff8ea;padding:18px;min-height:100vh;min-height:100dvh}
+#whoScreen [hidden]{display:none}
+#whoScreen.active{display:flex;flex-direction:column}
+#whoScreen button{cursor:pointer;font:700 17px/1.3 Arial;border:2px solid #fff5df;border-radius:12px;padding:14px 12px;width:100%;margin:6px 0;background:#fff5df;color:#241712}
+#whoScreen button:active{transform:scale(.98)}
+#whoScreen .outline,#whoScreen button[aria-pressed=false],#whoScreen #whoBack{color:#fff5df;background:#191412cc}
+#whoScreen #whoBack{position:relative;z-index:3;align-self:start;width:auto;padding:9px 16px;font-size:16px;margin:0}
+.whoWrap{margin:auto 0;text-align:center;padding:24px 4px}
+.whoCards{display:flex;justify-content:center;height:105px;margin-top:12px}
+.whoCards i{display:grid;place-items:center;background:#fff5df;border:2px solid #211713;border-radius:9px;color:#211713;width:74px;height:99px;font:700 55px Georgia;transform:rotate(-19deg);margin:0 -17px;box-shadow:0 6px 13px #0005}
+.whoCards i:nth-child(2){transform:rotate(19deg);color:#bf1b30;order:3}
+.whoCards i:last-child{transform:translateY(-13px);z-index:1;background:#ae1429;color:white;border:4px double white}
+#whoScreen h1{font:700 clamp(30px,8.8vw,40px)/1.14 Georgia;margin:22px 0 34px}
+#whoScreen em{color:#ffcb86}
+#whoScreen h2{font:bold 29px/1.15 Georgia;margin:0 0 18px}
+#whoScreen p,#whoScreen label{font-size:17px;line-height:1.5}
+#whoInput{width:100%;padding:16px;margin:20px 0 8px;border:0;border-radius:10px;font-size:20px}
+.whoTabs,.whoScores{display:flex;gap:8px}
+#whoRules article{text-align:left}
+#whoRules blockquote{margin:0;border-left:3px solid #ffbc75;padding:10px 12px;color:#ffdaaa;background:#ffffff0e;line-height:1.65}
+.whoScores b{flex:1;background:#fff5df;color:#811628;border-radius:8px;text-align:center;padding:10px 0;line-height:1.5}
+#whoReveal{position:fixed;inset:0;background:#100f0e;display:grid;place-items:center;z-index:2}
+#whoName{width:94vw;height:calc(100% - 150px);display:flex;align-items:center;justify-content:center;text-align:center;font:900 48px/1.09 Arial;color:white;overflow-wrap:normal;overflow:hidden}
+#whoScreen:has(#whoReveal:not([hidden])) .whoWrap{display:none}
+#whoConfirm{width:min(90vw,340px);background:#241c18;color:white;text-align:center;border:1px solid #ffe6bc;border-radius:18px;padding:24px}
+#whoConfirm::backdrop{background:#000c}
+</style>
 </head>
 <body>
   <div class="app">
@@ -985,12 +1015,63 @@
           <button class="landing-fun-btn" id="musicBtn" aria-label="Music">
             <img src="music.png" alt="Music">
           </button>
+          <button class="landing-fun-btn" id="whoBtn" aria-label="Είμαι Λυμπιανός, Αλλά Ποιος;" title="Είμαι Λυμπιανός, Αλλά Ποιος;"><strong>?</strong>Ποιος είμαι;</button>
         </div>
 
         <div class="landing-credit">© Created by Kostakis v.1</div>
       </div>
     </section>
 
+<section id="whoScreen" class="screen" lang="el">
+  <button id="whoBack">‹ Πίσω</button>
+  <div class="whoWrap">
+    <div id="whoIntro">
+      <div class="whoCards" aria-hidden="true"><i>♠</i><i>♥</i><i>?</i></div>
+      <h1>Είμαι Λυμπιανός,<br><em>Αλλά Ποιος;</em></h1>
+      <button data-go="choose">Πάρε τον Χαρακτήρα</button>
+      <button class="outline" data-go="rules">Οδηγίες</button>
+    </div>
+    <div id="whoChoose" hidden>
+      <h2>Πάρε τον Χαρακτήρα</h2>
+      <p>Γύρισε την οθόνη προς την παρέα για να μη δεις το όνομά σου.</p>
+      <button id="whoDraw">Βρες Τυχαία</button>
+      <button class="outline" data-go="write">Άσε τους άλλους να διαλέξουν για εσένα</button>
+    </div>
+    <div id="whoWrite" hidden>
+      <h2>Ποιος θα είναι;</h2>
+      <form id="whoForm">
+        <label for="whoInput">Γράψε το όνομα χωρίς να το δει ο παίκτης.</label>
+        <input id="whoInput" placeholder="Όνομα χαρακτήρα" maxlength="120" autocomplete="off" enterkeyhint="done" required>
+        <button>Εμφάνιση</button>
+      </form>
+    </div>
+    <div id="whoRules" hidden>
+      <h2>Οδηγίες</h2>
+      <div class="whoTabs"><button aria-pressed="true">Ομαδικό</button><button aria-pressed="false">Ατομικό</button></div>
+      <article>
+        <p>Χωριστείτε σε δύο ομάδες. Η μία διαλέγει κρυφά έναν χαρακτήρα για την άλλη. Η ομάδα που μαντεύει κάνει διαδοχικές ερωτήσεις. Η άλλη απαντά <b>μόνο με «ναι» ή «όχι».</b></p>
+        <blockquote>«Είμαι άντρας;»<br>«Έχω παίξει στην ομάδα «Ολυμπιάς»;»<br>«Ζω στα Ασπρομούτταρα;»</blockquote>
+        <p>Έχετε <b>τρεις προσπάθειες</b> να πείτε το σωστό όνομα. Οι ερωτήσεις για στοιχεία δεν μετρούν ως προσπάθειες.</p>
+        <div class="whoScores"><b>1η<br>3 πόντοι</b><b>2η<br>2 πόντοι</b><b>3η<br>1 πόντος</b></div>
+        <p>Αν αστοχήσετε και τις τρεις φορές, η άλλη ομάδα κερδίζει 1 πόντο. Στο τέλος κάθε γύρου αλλάζετε ρόλους.</p>
+      </article>
+      <article hidden>
+        <p>Κάθε παίκτης παίρνει έναν χαρακτήρα, είτε τυχαία είτε με επιλογή της παρέας. Όλοι εκτός από τον ίδιο βλέπουν το όνομά του.</p>
+        <p>Σε κάθε γύρο, κάθε παίκτης κάνει <b>μία μόνο ερώτηση</b>. Οι υπόλοιποι απαντούν <b>μόνο με «ναι» ή «όχι».</b></p>
+        <blockquote>«Είμαι άντρας;»<br>«Έχω παίξει στην ομάδα «Ολυμπιάς»;»<br>«Ζω στα Ασπρομούτταρα;»</blockquote>
+        <p>Ο πρώτος που θα μαντέψει σωστά παίρνει 1 πόντο, ο δεύτερος 2, ο τρίτος 3 και ούτω καθεξής.</p>
+        <p>Το παιχνίδι τελειώνει όταν όλοι βρουν τον χαρακτήρα τους. <b>Κερδίζει όποιος έχει τους λιγότερους πόντους.</b></p>
+      </article>
+    </div>
+  </div>
+  <div id="whoReveal" hidden><div id="whoName" dir="auto" aria-live="polite"></div></div>
+  <dialog id="whoConfirm" aria-labelledby="whoQuestion">
+    <h2 id="whoQuestion">Είστε σίγουρος;</h2>
+    <p>Το όνομα θα κρυφτεί.</p>
+    <button id="whoStay" class="outline" autofocus>Όχι, συνέχισε</button>
+    <button id="whoExit">Ναι, πίσω</button>
+  </dialog>
+</section>
     <section class="screen menu-screen" id="drinkMenuScreen">
       <div class="back-row">
         <button class="back-btn" id="drinkMenuBackBtn">Πίσω</button>
@@ -1283,6 +1364,7 @@
     };
 
     const screens = {
+      who: document.getElementById('whoScreen'),
       home: document.getElementById('homeScreen'),
       drinkMenu: document.getElementById('drinkMenuScreen'),
       music: document.getElementById('musicScreen'),
@@ -2067,6 +2149,7 @@ document.getElementById('okConfirm').addEventListener('click', () => {
     });
 
 window.addEventListener('popstate', (event) => {
+  if (screens.who.handleBack?.(event)) return;
   const currentScreen = Object.keys(screens).find(
     key => screens[key].classList.contains('active')
   );
@@ -2113,5 +2196,166 @@ if (!restoredScreen) {
 
 renderAll();
   </script>
+<script>
+(() => {
+  const el = id => document.getElementById('who' + id);
+  const root = el('Screen'), confirmBox = el('Confirm');
+  let view = 'intro';
+  function fit() {
+    if (view !== 'reveal') return;
+    const box = el('Name'), span = box.firstElementChild;
+    let low = 1, high = box.clientHeight;
+    while (low < high) {
+      const size = Math.ceil((low + high) / 2);
+      span.style.fontSize = size + 'px';
+      if (span.scrollWidth <= box.clientWidth - 2 && span.offsetHeight <= box.clientHeight - 2 && box.scrollHeight <= box.clientHeight && box.scrollWidth <= box.clientWidth) low = size;
+      else high = size - 1;
+    }
+    span.style.fontSize = low + 'px';
+  }
+  new ResizeObserver(fit).observe(el('Name'));
+  function display(next) {
+    view = next;
+    for (const id of ['Intro','Choose','Write','Rules','Reveal']) el(id).hidden = next !== id.toLowerCase();
+    if (next !== 'reveal') el('Name').replaceChildren();
+    el('Input').value = '';
+    window.scrollTo(0,0);
+    if (next === 'write') el('Input').focus();
+    else el('Back').focus({preventScroll:true});
+  }
+  function reveal(name) {
+    const span = document.createElement('span');
+    span.style.maxWidth = 'calc(100% - 4px)';
+    span.textContent = name;
+    el('Name').replaceChildren(span);
+    display('reveal');
+    fit();
+  }
+  function back() {
+    if (confirmBox.open) return confirmBox.close();
+    if (view === 'reveal') return confirmBox.showModal();
+    if (view === 'intro') return history.back();
+    display(view === 'write' ? 'choose' : 'intro');
+  }
+  el('Btn').onclick = () => { showScreen('who'); display('intro'); };
+  el('Back').onclick = back;
+  el('Stay').onclick = () => confirmBox.close();
+  el('Exit').onclick = () => { confirmBox.close(); display('choose'); };
+  root.handleBack = e => {
+    if (getCurrentScreenName() === 'who' && view !== 'intro') {
+      
+      pushSafeState('who');
+      back(); return true;
+    } else if (e.state?.screen === 'who') display('intro');
+  };
+  root.querySelectorAll('[data-go]').forEach(btn => btn.onclick = () => display(btn.dataset.go));
+  const tabs = root.querySelectorAll('.whoTabs button');
+  tabs.forEach((tab,i) => tab.onclick = () => {
+    tabs.forEach((b,j) => b.setAttribute('aria-pressed',String(i===j)));
+    root.querySelectorAll('article').forEach((a,j) => a.hidden = i!==j);
+  });
+  el('Form').onsubmit = e => {
+    e.preventDefault();
+    const name = el('Input').value.trim();
+    if (name) reveal(name);
+    else { el('Input').value = ''; el('Input').reportValidity(); }
+  };
+  const characters = [
+    "Πελλό-Γιαννής",
+    "Κκουρής",
+    "Ιάκωβος Πλάτου",
+    "Δάφνη",
+    "Κόχαρα",
+    "Θεώρα",
+    "Σοκράτης της Παφιτούς",
+    "Μορμόλης",
+    "Ιάκωβος - Λαστιχάρης",
+    "Εβελυνάρα",
+    "Άτλας",
+    "Γιατρός - Τσέστος",
+    "Μαντάλας",
+    "Κώστενα",
+    "Καραπίννας",
+    "Σούλης - Γιώργος",
+    "Ανάστα",
+    "Πιστολόγγας",
+    "Μαούνας",
+    "Κοτιάνος",
+    "Κυριακού",
+    "Σαραμπάκκας",
+    "Βλάσης",
+    "Chris - γυράδικο",
+    "Κίττος",
+    "Κωστής Ζάγγουλος",
+    "Χάχα Δημήτρης",
+    "Ένυτρο",
+    "Κωνσταντής Κουλουρούδια",
+    "Κρεμίδιας",
+    "Κωστάκης Αχόρταγος",
+    "Κάλλας",
+    "Μάλλας",
+    "Κκολής",
+    "Κωστής του Ψουμά",
+    "Γιώρκος Παρπέρης",
+    "Φύτος Παπλοματάς",
+    "Νικολής Κουλλουρούδια",
+    "Γάλος",
+    "Λόου (Ανδρέας)",
+    "Σέργιος Παουλή",
+    "Καίτη",
+    "Θεία Όλγα (Λουρουτζιάτη)",
+    "Ττοφιτζίκκης",
+    "Παναής Ουζής",
+    "Ττάμης",
+    "Γιάννης Ομπίκου",
+    "Ροκάηλερ",
+    "Γιάννης Νέττου - άλλος Μούγιος",
+    "Σκαρπάρης Πάνος",
+    "Παρτήλας",
+    "Μάτσιουλης",
+    "Πίτσας Μεγάλος",
+    "Πιτσούι",
+    "Ντιντής",
+    "Παπαγάλος",
+    "Ττήψης",
+    "Ζαβρής - Γέρος",
+    "Γιατρός - Χρήστος",
+    "Σπύρος Κουλουρούδια",
+    "Μαλόουν",
+    "Αντωνης - Chat café",
+    "Ίστος",
+    "Μισχελής Κεραυνός",
+    "Σταύρακας",
+    "Κκελλές",
+    "Παΐσιος",
+    "Λούκας Καουράνης",
+    "Gangster",
+    "Μάρκος Ιωαννήδης",
+    "Καμπανέλλος",
+    "Κύρκιλλος",
+    "Κίκκος",
+    "Άριστος",
+    "Άντρος του Αριστοτέλη",
+    "Μπίαλος",
+    "Κούλλης το Κουγκρί",
+    "Κωστάκης",
+    "Μάου Λάου (νεότερος)",
+    "Σάββας Σάμπας",
+    "Μισσής",
+    "Μιθής",
+    "Μιχάλης Πέζουνος",
+    "Πέτρος Γυμναστήριο",
+    "Δημήτρης Δράκος",
+    "Καντιλανάφτης",
+    "Κυριάκος Ανακυκλωμένος",
+    "Αδερφός Πέτρος",
+    "Αδερφός Παντελής",
+    "Παντέλας Άχχας"
+];
+  el('Draw').onclick = () => {
+    reveal(characters[Math.floor(Math.random() * characters.length)]);
+  };
+})();
+</script>
 </body>
 </html>
